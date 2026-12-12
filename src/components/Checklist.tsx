@@ -5,6 +5,8 @@ import { HIGH_DEPENDENCE } from '../lib/stats';
 
 export const QUITLINE_TEL = 'tel:+41848000181';
 
+const CHECK_TONE = { medication: 'sky', counselling: 'lavender', tellSomeone: 'peach', removeItems: 'sun' } as const;
+
 export function Checklist() {
   const L = useT();
   const { data, actions } = useStore();
@@ -13,14 +15,14 @@ export function Checklist() {
   const set = (c: ChecklistItem, patch: Partial<ChecklistItem>) => actions.setChecklistItem({ ...c, ...patch });
 
   return (
-    <section className="card checklist" data-testid="checklist">
+    <section className="card checklist accent-sky" data-testid="checklist">
       <h2>{L.checklist.title}</h2>
       <p className="muted small">{L.checklist.subtitle}</p>
       <ul>
         {open.map((c) => {
           const copy = L.checklist[c.id];
           return (
-            <li key={c.id} data-testid={`check-${c.id}`}>
+            <li key={c.id} className={`check-item tone-${CHECK_TONE[c.id]}`} data-testid={`check-${c.id}`}>
               <h3>{copy.title}</h3>
               <p className="small">{copy.body}</p>
               {c.id === 'medication' && HIGH_DEPENDENCE(data.profile) && <p className="small emph">{L.checklist.medication.highDependence}</p>}

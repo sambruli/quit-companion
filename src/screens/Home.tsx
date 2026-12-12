@@ -30,8 +30,8 @@ export function Home() {
       </a>
 
       <div className="row gap wrap quick">
-        <a className="button secondary" href={href('slip')} data-testid="log-slip">{L.home.logSlip}</a>
-        <a className="button secondary" href={href('support')} data-testid="hard-moment">{L.home.hardMoment}</a>
+        <a className="button tone tone-peach" href={href('slip')} data-testid="log-slip">{L.home.logSlip}</a>
+        <a className="button tone tone-lavender" href={href('support')} data-testid="hard-moment">{L.home.hardMoment}</a>
       </div>
 
       {status && <p className="status" data-testid="quit-status">{status}</p>}
@@ -41,16 +41,16 @@ export function Home() {
       {!s.beforeQuit && (
         <a className="card stats link-card" href={href('progress')}>
           <div>
-            <div className="big-number" data-testid="smoke-free-days">{s.smokeFreeDays}</div>
+            <div className="big-number ink-mint" data-testid="smoke-free-days">{s.smokeFreeDays}</div>
             <div className="small muted">{L.home.smokeFreeDays}</div>
           </div>
           <div>
-            <div className="mid-number">{duration(s.currentRunMs, L)}</div>
+            <div className="mid-number ink-sky">{duration(s.currentRunMs, L)}</div>
             <div className="small muted">{L.progress.currentRun}</div>
           </div>
           {s.moneySaved !== null && (
             <div>
-              <div className="mid-number">{money(s.moneySaved, profile.currency, L)}</div>
+              <div className="mid-number ink-sun">{money(s.moneySaved, profile.currency, L)}</div>
               <div className="small muted">{L.progress.moneySaved}</div>
             </div>
           )}
@@ -58,7 +58,7 @@ export function Home() {
       )}
 
       {data.settings.lastNudgeText && (
-        <section className="card message" data-testid="message-of-day">
+        <section className="card message tone tone-sun" data-testid="message-of-day">
           <h2 className="small muted">{L.home.messageTitle}</h2>
           <p>{data.settings.lastNudgeText}</p>
         </section>

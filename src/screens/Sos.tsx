@@ -64,12 +64,12 @@ export function Sos() {
           {fmt(L.sos.remaining, { time: mmss(remaining) })}
         </p>
         {reason && (
-          <section className="card reason">
+          <section className="card reason tone tone-lavender">
             <h2 className="small muted">{L.sos.reasonLabel}</h2>
             <p>{reason}</p>
           </section>
         )}
-        <section className="card">
+        <section className="card tone tone-mint">
           <h2 className="small muted">{L.sos.tryLabel}</h2>
           <p data-testid="distraction">{distraction}</p>
         </section>
@@ -128,7 +128,7 @@ export function Sos() {
         <fieldset className="chips">
           <legend>{L.sos.intensityLabel} <span className="muted small">(1 = {L.sos.intensityLow}, 5 = {L.sos.intensityHigh})</span></legend>
           {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} type="button" className={intensity === n ? 'chip on' : 'chip'} aria-pressed={intensity === n} onClick={() => setIntensity(n)} data-testid={`intensity-${n}`}>
+            <button key={n} type="button" className={`chip tone-${['mint', 'sky', 'sun', 'peach', 'rose'][n - 1]}${intensity === n ? ' on' : ''}`} aria-pressed={intensity === n} onClick={() => setIntensity(n)} data-testid={`intensity-${n}`}>
               {n}
             </button>
           ))}

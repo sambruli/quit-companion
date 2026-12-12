@@ -37,7 +37,7 @@ export function Slip() {
         <h1>{L.slip.responseTitle}</h1>
         <p className="lead">{L.slip.responseBody}</p>
         {suggestHelp && (
-          <section className="card hint" data-testid="slip-help">
+          <section className="card hint tone tone-sky" data-testid="slip-help">
             <p>{L.home.slipHelp}</p>
             <a className="button secondary" href={QUITLINE_TEL}>{L.home.slipHelpCall}</a>
           </section>

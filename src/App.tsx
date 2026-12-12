@@ -65,7 +65,7 @@ export function App() {
       {showNav && (
         <nav className="tabbar" aria-label="main">
           {tabs.map((t) => (
-            <a key={t} href={href(t)} aria-current={route === t ? 'page' : undefined} data-testid={`nav-${t}`}>
+            <a key={t} className={`tab-${t}`} href={href(t)} aria-current={route === t ? 'page' : undefined} data-testid={`nav-${t}`}>
               <span className={`tab-icon icon-${t}`} aria-hidden="true" />
               {L.nav[t as keyof typeof L.nav]}
             </a>

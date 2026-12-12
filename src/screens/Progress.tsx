@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { dateLabel, fmt, money, useT } from '../i18n';
 import { useStore } from '../state';
 import { useNow } from '../hooks';
@@ -26,17 +26,17 @@ export function Progress() {
       {s.beforeQuit && <p className="status">{fmt(L.progress.beforeQuit, { date: dateLabel(fromISODate(p.quitDate), L) })}</p>}
 
       <div className="tiles">
-        <div className="tile"><div className="big-number" data-testid="progress-smoke-free-days">{s.smokeFreeDays}</div><div className="small muted">{L.progress.smokeFreeDays}</div></div>
-        <div className="tile"><div className="mid-number">{duration(s.currentRunMs, L)}</div><div className="small muted">{L.progress.currentRun}</div></div>
-        <div className="tile"><div className="mid-number">{duration(s.elapsedMs, L)}</div><div className="small muted">{L.progress.sinceQuit}</div></div>
-        <div className="tile"><div className="mid-number">{Math.floor(s.cigsNotSmoked)}</div><div className="small muted">{L.progress.notSmoked}</div></div>
+        <div className="tile tone tone-mint"><div className="big-number" data-testid="progress-smoke-free-days">{s.smokeFreeDays}</div><div className="small muted">{L.progress.smokeFreeDays}</div></div>
+        <div className="tile tone tone-sky"><div className="mid-number">{duration(s.currentRunMs, L)}</div><div className="small muted">{L.progress.currentRun}</div></div>
+        <div className="tile tone tone-lavender"><div className="mid-number">{duration(s.elapsedMs, L)}</div><div className="small muted">{L.progress.sinceQuit}</div></div>
+        <div className="tile tone tone-peach"><div className="mid-number">{Math.floor(s.cigsNotSmoked)}</div><div className="small muted">{L.progress.notSmoked}</div></div>
         {s.moneySaved !== null && (
-          <div className="tile"><div className="mid-number" data-testid="money-saved">{m(s.moneySaved)}</div><div className="small muted">{L.progress.moneySaved}</div></div>
+          <div className="tile tone tone-sun"><div className="mid-number" data-testid="money-saved">{m(s.moneySaved)}</div><div className="small muted">{L.progress.moneySaved}</div></div>
         )}
       </div>
       {s.moneySaved === null && <p className="small muted">{L.progress.setupMoney}</p>}
 
-      <section className="card">
+      <section className="card accent-sun">
         <h2>{L.progress.jarTitle}</h2>
         {goal && !editing ? (
           <>
@@ -67,13 +67,13 @@ export function Progress() {
         )}
       </section>
 
-      <section className="card">
+      <section className="card accent-lavender">
         <h2>{L.progress.milestonesTitle}</h2>
         <ol className="timeline">
-          {MILESTONES.map((ms) => {
+          {MILESTONES.map((ms, i) => {
             const reached = !s.beforeQuit && s.elapsedMs >= ms.ms;
             return (
-              <li key={ms.key} className={reached ? 'reached' : ''}>
+              <li key={ms.key} className={reached ? 'reached' : ''} style={{ '--dot': `var(--c${i % 6})` } as CSSProperties}>
                 <strong>{L.milestones[ms.key].when}</strong>
                 <span>{L.milestones[ms.key].text}</span>
               </li>

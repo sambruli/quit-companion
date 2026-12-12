@@ -15,7 +15,7 @@ export function InstallHint() {
   if (!ios && !deferred) return null;
   const dismiss = () => actions.updateSettings({ installHintDismissed: true });
   return (
-    <section className="card hint">
+    <section className="card hint tone tone-sky">
       <p className="small">{ios ? L.install.ios : L.install.android}</p>
       <div className="row gap">
         {!ios && deferred && (
