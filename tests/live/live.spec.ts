@@ -11,6 +11,7 @@ test('live site: loads, SOS starts, works offline with no network', async ({ pag
   page.on('response', (r) => { if (!r.fromServiceWorker()) network.push(r.url()); });
   page.on('requestfailed', (r) => network.push(`FAILED ${r.url()}`));
   await page.reload();
+  await expect(page.getByRole('button', { name: /Volpe del deserto/ })).toBeVisible();
   await page.getByTestId('sos-button').click();
   await expect(page.getByTestId('sos-running')).toBeVisible();
   await page.screenshot({ path: 'screenshots/10-live-offline-sos.png' });
