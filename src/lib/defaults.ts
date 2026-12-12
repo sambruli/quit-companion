@@ -9,6 +9,7 @@ export function defaultSettings(): Settings {
     sentNudgeSlots: [],
     nudgeCursor: 0,
     installHintDismissed: false,
+    showFox: true,
   };
 }
 

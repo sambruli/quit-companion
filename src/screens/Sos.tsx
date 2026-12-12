@@ -7,6 +7,7 @@ import { mmss } from '../lib/format';
 import type { CravingOutcome, LogEvent, Trigger } from '../lib/types';
 import { go, href } from '../router';
 import { TriggerPicker } from '../components/TriggerPicker';
+import { Fox, FoxSays } from '../components/Fox';
 
 export const SOS_MS = 5 * 60_000;
 const BREATH_IN = 4000;
@@ -55,7 +56,9 @@ export function Sos() {
       <div className="screen sos" data-testid="sos-running">
         <h1 className="center">{L.sos.title}</h1>
         <div className="breath-wrap" aria-hidden="true">
-          <div className="breath-circle" key={startedAt} />
+          <div className="breath-circle" key={startedAt}>
+            {data.settings.showFox && <Fox mood="calm" label={L.fox.label} />}
+          </div>
         </div>
         <p className="breath-label center" aria-live="polite" data-testid="breath-label">
           {breathingIn ? L.sos.breatheIn : L.sos.breatheOut}
@@ -121,6 +124,7 @@ export function Sos() {
     };
     return (
       <div className="screen sos">
+        {data.settings.showFox && <FoxSays mood="cheer" text={L.fox.passed} label={L.fox.label} size={110} />}
         <p className="lead center" data-testid="sos-passed-msg">{L.sos.passedMsg}</p>
         <h2>{L.sos.logTitle}</h2>
         <p className="small muted">{L.sos.logHint}</p>

@@ -74,6 +74,7 @@ export interface Settings {
   lastNudgeText?: string;
   slipHelpShownAt?: number;
   installHintDismissed: boolean;
+  showFox: boolean;
 }
 
 export interface AppData {

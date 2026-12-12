@@ -260,3 +260,59 @@ legend { font-weight: 600; margin-bottom: 0.4rem; padding: 0; }
 
 h1 { background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
 .sos h1.center { margin-inline: auto; }
+
+/* ---- Fennec fox mascot ---- */
+:root { --fox-fur: #f0b46e; --fox-cream: #fff4e3; --fox-ear: #f7c9b8; --fox-blush: rgb(244 128 128 / 0.45); --fox-dark: #3a2618; --fox-mouth: #c9574f; --fox-tip: #fff4e3; }
+@media (prefers-color-scheme: dark) { :root { --fox-fur: #e9a85f; --fox-cream: #fbeedb; --fox-ear: #f2bba8; } }
+
+.fox { display: block; overflow: visible; }
+.fox * { transform-box: view-box; }
+.fox-tail { transform-origin: 122px 164px; animation: fox-wag 2.6s ease-in-out infinite; }
+.fox-eyes { transform-origin: 100px 93px; animation: fox-blink 5.5s infinite; }
+.fox-ear-l { transform-origin: 80px 76px; animation: fox-twitch-l 7s ease-in-out infinite; }
+.fox-ear-r { transform-origin: 120px 76px; animation: fox-twitch-r 7s ease-in-out 1.3s infinite; }
+.fox-body { transform-origin: 100px 190px; animation: fox-bob 3.2s ease-in-out infinite; }
+.fox-hop { animation: fox-hop 0.6s ease-out; }
+
+.fox-calm .fox-body { animation: fox-breathe 10s ease-in-out infinite; }
+.fox-calm .fox-tail { animation-duration: 10s; }
+.fox-cheer .fox-body { animation: fox-bounce 0.9s ease-in-out infinite; }
+.fox-cheer .fox-tail { animation-duration: 0.9s; }
+.fox-comfort .fox-head { transform-origin: 100px 120px; animation: fox-tilt 4s ease-in-out infinite; }
+.fox-comfort .fox-ear-l { transform: rotate(-12deg); animation: none; }
+.fox-comfort .fox-ear-r { transform: rotate(12deg); animation: none; }
+.fox-comfort .fox-tail { animation-duration: 5s; }
+.spark { transform-box: fill-box; transform-origin: center; animation: fox-twinkle 1.4s ease-in-out infinite; }
+.spark.s2 { animation-delay: 0.45s; } .spark.s3 { animation-delay: 0.9s; }
+
+@keyframes fox-wag { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+@keyframes fox-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes fox-twitch-l { 0%, 80%, 100% { transform: rotate(0); } 84% { transform: rotate(-10deg); } 88% { transform: rotate(2deg); } }
+@keyframes fox-twitch-r { 0%, 80%, 100% { transform: rotate(0); } 84% { transform: rotate(10deg); } 88% { transform: rotate(-2deg); } }
+@keyframes fox-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes fox-breathe { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.06); } }
+@keyframes fox-bounce { 0%, 100% { transform: translateY(0) scaleY(1); } 15% { transform: translateY(0) scaleY(0.94); } 50% { transform: translateY(-14px) scaleY(1.03); } }
+@keyframes fox-tilt { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(-3deg); } }
+@keyframes fox-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-16px) rotate(-4deg); } 100% { transform: translateY(0); } }
+@keyframes fox-twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.3; } 50% { transform: scale(1.15); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .fox *, .fox { animation: none !important; }
+}
+
+.fox-tap { background: none; border: none; padding: 0; min-height: 0; border-radius: 50%; }
+.fox-says { display: flex; align-items: center; gap: 0.75rem; }
+.fox-says .fox, .fox-says .fox-tap { flex: none; }
+.fox-bubble {
+  position: relative; margin: 0; padding: 0.8rem 1rem; border-radius: 18px; font-weight: 550;
+  background: var(--surface); border: 2px solid var(--fox-fur); color: var(--text);
+  box-shadow: 0 4px 14px rgb(240 180 110 / 0.25);
+}
+.fox-bubble::before {
+  content: ""; position: absolute; left: -10px; top: 50%; width: 16px; height: 16px; margin-top: -8px;
+  background: var(--surface); border-left: 2px solid var(--fox-fur); border-bottom: 2px solid var(--fox-fur);
+  transform: rotate(45deg);
+}
+.fox-center { display: flex; justify-content: center; }
+.breath-circle { display: grid; place-items: center; }
+.breath-circle .fox { width: 62%; height: 62%; }
+.breath-circle .fox-body { animation: none; }

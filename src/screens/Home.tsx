@@ -6,6 +6,8 @@ import { duration } from '../lib/format';
 import { href } from '../router';
 import { Checklist } from '../components/Checklist';
 import { InstallHint } from '../components/InstallHint';
+import { FoxSays } from '../components/Fox';
+import { useState } from 'react';
 
 export function Home() {
   const L = useT();
@@ -22,6 +24,15 @@ export function Home() {
       ? L.home.quitDayToday
       : null;
 
+  // First line fits today; tapping the fox cycles through her own reasons and a few gentle lines.
+  const [foxIdx, setFoxIdx] = useState(0);
+  const lead = s.beforeQuit
+    ? s.daysUntilQuit === 1 ? L.fox.beforeQuitOne : fmt(L.fox.beforeQuit, { n: s.daysUntilQuit })
+    : s.smokeFreeDays === 0 ? L.fox.quitDay
+    : s.smokeFreeDays === 1 ? L.fox.dayOne
+    : fmt(L.fox.days, { n: s.smokeFreeDays });
+  const foxLines = [lead, ...profile.reasons.filter(Boolean).map((r) => fmt(L.fox.reason, { reason: r })), ...L.fox.idle];
+
   return (
     <div className="screen home">
       <a className="sos-button" href={href('sos')} data-testid="sos-button">
@@ -34,7 +45,11 @@ export function Home() {
         <a className="button tone tone-lavender" href={href('support')} data-testid="hard-moment">{L.home.hardMoment}</a>
       </div>
 
-      {status && <p className="status" data-testid="quit-status">{status}</p>}
+      {data.settings.showFox ? (
+        <FoxSays text={foxLines[foxIdx % foxLines.length]} label={`${L.fox.label}. ${L.fox.tapHint}`} size={104} onTap={() => setFoxIdx((i) => i + 1)} testId="home-fox" />
+      ) : (
+        status && <p className="status" data-testid="quit-status">{status}</p>
+      )}
 
       <Checklist />
 

@@ -61,6 +61,11 @@ export function SettingsScreen() {
         ))}
       </fieldset>
 
+      <label className="inline toggle card">
+        <input type="checkbox" checked={st.showFox} onChange={(e) => actions.updateSettings({ showFox: e.target.checked })} data-testid="fox-toggle" />
+        {L.settings.showFox}
+      </label>
+
       <section className="card">
         <h2>{L.settings.profile}</h2>
         <label className="field">

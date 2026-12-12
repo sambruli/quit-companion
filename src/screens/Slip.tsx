@@ -8,6 +8,7 @@ import type { Trigger } from '../lib/types';
 import { href } from '../router';
 import { TriggerPicker } from '../components/TriggerPicker';
 import { QUITLINE_TEL } from '../components/Checklist';
+import { FoxSays } from '../components/Fox';
 
 export function Slip() {
   const L = useT();
@@ -34,6 +35,7 @@ export function Slip() {
   if (saved) {
     return (
       <div className="screen slip-done" data-testid="slip-response">
+        {data.settings.showFox && <FoxSays mood="comfort" text={L.fox.slip} label={L.fox.label} size={110} testId="slip-fox" />}
         <h1>{L.slip.responseTitle}</h1>
         <p className="lead">{L.slip.responseBody}</p>
         {suggestHelp && (

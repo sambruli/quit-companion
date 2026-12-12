@@ -165,3 +165,26 @@ test('works offline with zero network requests after first load', async ({ page,
   await expect(page.getByTestId('export')).toBeVisible();
   expect(network).toEqual([]);
 });
+
+test('fox: cheers on home, changes line on tap, comforts after a slip, can be hidden', async ({ page }) => {
+  await freshStart(page);
+  await page.getByTestId('quit-date').fill('2026-11-01');
+  await page.getByTestId('reason-0').fill('Respirare in montagna');
+  await page.getByTestId('onboarding-start').click();
+  const fox = page.getByTestId('home-fox');
+  await expect(fox).toContainText('giorni senza fumo');
+  await fox.getByRole('button').click();
+  await expect(fox).toContainText('Respirare in montagna');
+  await shot(page, '13-home-fox');
+
+  await page.getByTestId('log-slip').click();
+  await page.getByTestId('slip-save').click();
+  await expect(page.getByTestId('slip-fox')).toBeVisible();
+  await shot(page, '14-slip-fox');
+  await page.getByTestId('slip-back').click();
+
+  await page.getByTestId('nav-settings').click();
+  await page.getByTestId('fox-toggle').uncheck();
+  await page.getByTestId('nav-home').click();
+  await expect(page.getByTestId('home-fox')).toHaveCount(0);
+});
